@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nevin George — Portfolio</title>
+<meta name="description" content="Nevin George — AI, Web & UI Developer. Futuristic portfolio with light/dark mode and micro-animations." />
+
+<!-- Favicons & theme -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23007acc'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0b1220" />
+
+<style>
+  /* -------------------------
+     Variables & base
+     ------------------------- */
+  :root{
+    --bg:#f6f8fb;
+    --card: rgba(255,255,255,0.7);
+    --muted:#6b7280;
+    --accent1: #00d4ff;
+    --accent2: #7b61ff;
+    --glass-border: rgba(255,255,255,0.35);
+    --glass-blur: 8px;
+    --glass-shadow: 0 6px 30px rgba(11,15,23,0.12);
+    --text:#0b1220;
+    --glass-grad: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.25));
+  }
+
+  [data-theme="dark"]{
+    --bg: #05060a;
+    --card: rgba(10,14,23,0.5);
+    --muted: #9aa3b2;
+    --accent1:#00f0ff;
+    --accent2:#9c80ff;
+    --glass-border: rgba(255,255,255,0.06);
+    --glass-blur: 10px;
+    --glass-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    --text:#e6eef8;
+    --glass-grad: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.08), transparent),
+                radial-gradient(900px 400px at 90% 90%, rgba(0,212,255,0.06), transparent),
+                var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* Container */
+  .wrap{
+    max-width:1150px;
+    margin:48px auto;
+    padding:28px;
+    position:relative;
+  }
+
+  /* Top bar */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent1),var(--accent2));
+    display:grid;place-items:center;color:#001; font-weight:700;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+  }
+  .brand h1{font-size:16px;margin:0}
+  .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+  /* Theme toggle */
+  .controls{display:flex;gap:8px;align-items:center}
+  .btn{
+    border:0;background:transparent;color:var(--text);padding:8px 12px;border-radius:10px;
+    cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translateY(-3px)}
+  .pill{
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    padding:8px;border-radius:999px;border:1px solid var(--glass-border);backdrop-filter: blur(var(--glass-blur));
+  }
+
+  /* HERO */
+  .hero{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:stretch;
+  }
+
+  .card{
+    border-radius:18px;padding:26px;
+    background:var(--card);
+    border:1px solid var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-shadow);
+  }
+
+  .intro{
+    display:flex;flex-direction:column;gap:14px;height:100%;
+    justify-content:center;
+  }
+  .kicker{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:1px}
+  .title{
+    font-size:34px;margin:0;line-height:1.02;display:flex;gap:12px;align-items:center;
+  }
+  .title .neon{
+    background: linear-gradient(90deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;
+  }
+  .tagline{color:var(--muted);font-size:15px;max-width:58ch}
+
+  /* typing effect */
+  .type{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+    font-weight:600;color:var(--muted);
+  }
+
+  /* contact / badges */
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 12px;border-radius:999px;background:transparent;border:1px dashed var(--glass-border);font-size:13px;color:var(--muted)}
+
+  /* profile card */
+  .profile{
+    display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;
+    padding:28px;height:100%;
+  }
+  .avatar{
+    width:120px;height:120px;border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,0.06);
+    box-shadow: 0 10px 30px rgba(11,12,16,0.15);
+    display:grid;place-items:center;font-weight:800;font-size:30px;background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  }
+  .profile h3{margin:0}
+  .links{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+  .link{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--glass-border);
+    background:transparent;text-decoration:none;color:var(--text);font-weight:600;font-size:13px;
+  }
+
+  /* sections */
+  section{margin-top:20px}
+  h2.section-title{font-size:18px;margin:0 0 14px 0}
+  .grid-3{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+
+  /* skills */
+  .skill{
+    display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;
+    border:1px solid var(--glass-border);
+  }
+  .skill .meta{display:flex;justify-content:space-between;align-items:center}
+  .bar{
+    height:10px;border-radius:999px;background:rgba(0,0,0,0.06);overflow:hidden;
+  }
+  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0%;transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
+
+  /* projects */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .proj{
+    padding:14px;border-radius:14px;border:1px solid var(--glass-border);cursor:pointer;
+    transform-style:preserve-3d; transition:transform .25s ease, box-shadow .25s ease;
+    perspective:800px; background:var(--card);
+  }
+  .proj:hover{transform:translateY(-10px) rotateX(4deg) rotateY(-4deg);box-shadow:0 18px 60px rgba(11,12,16,0.25)}
+  .proj h3{margin:0}
+  .proj p{color:var(--muted);margin:8px 0 0 0}
+
+  /* timeline */
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .titem{display:flex;gap:12px;align-items:flex-start}
+  .titem .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--accent1),var(--accent2));margin-top:6px}
+  .titem .tcontent{padding:12px;border-radius:10px;border:1px solid var(--glass-border);background:var(--card)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contact-grid form{display:flex;flex-direction:column;gap:10px}
+  input,textarea{padding:12px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:var(--text)}
+  textarea{min-height:120px;resize:vertical}
+
+  /* footer */
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding:16px}
+
+  /* small screens */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .projects{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.9,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+  
+  /* custom cursor (subtle) */
+  .cursor{
+    position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);mix-blend-mode:screen;background:radial-gradient(circle, rgba(255,255,255,0.85), rgba(255,255,255,0.2));
+    transition:width .12s ease,height .12s ease,opacity .12s ease, transform .08s linear;
+    opacity:0.85;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body data-theme="dark">
+  <canvas id="particles" style="position:fixed;inset:0;z-index:-1"></canvas>
+  <div class="cursor" id="cursor"></div>
+
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">NG</div>
+        <div>
+          <h1 style="font-size:14px;margin:0">Nevin George</h1>
+          <p style="margin:0;font-size:12px;color:var(--muted)">B.Tech CSE — AI · UI · Full-Stack</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill" title="Download CV">
+          <a class="link" href="Nevin Resume.pdf" download style="text-decoration:none;color:var(--text);font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            ⬇ Download Resume
+          </a>
+        </div>
+
+        <button id="themeToggle" class="btn" aria-pressed="false" title="Toggle theme">
+          🌗 <span style="font-weight:700">Theme</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="hero">
+      <!-- left -->
+      <section class="card intro reveal">
+        <div class="kicker">Hello — I'm</div>
+        <div class="title">
+          <span class="neon">Nevin George</span>
+          <span style="font-size:13px;color:var(--muted);font-weight:700">|</span>
+          <span style="font-size:15px;color:var(--muted)">AI & Web Developer</span>
+        </div>
+
+        <div class="tagline">
+          Final-year B.Tech CSE student passionate about AI, creative UI design, and building intelligent web experiences. Fast learner, team player, and design-minded developer.
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap">
+          <div class="chip">HTML · CSS · JavaScript</div>
+          <div class="chip">React · Node · MongoDB</div>
+          <div class="chip">Figma · UI/UX · AI</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px">
+          <a class="btn" href="mailto:nevingeorge.b22cs1239@mbcet.ac.in">✉ Email</a>
+          <a class="btn" href="https://github.com/nevingeorge1" target="_blank" rel="noreferrer">🐙 GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/nevin-george1010/" target="_blank" rel="noreferrer">🔗 LinkedIn</a>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div class="type" id="typed"></div>
+        </div>
+      </section>
+
+      <!-- right -->
+      <aside class="card profile reveal">
+        <div class="avatar" aria-hidden="true">
+	 <img src="profile.jpg" alt="Nevin George" style="width:100%;height:100%;object-fit:cover;border-radius:20px;">
+	</div>
+        <h3>Nevin George</h3>
+        <p style="margin:0;color:var(--muted)">Web & AI · Design Lead at BlocHub · Link Rep IEEE</p>
+
+        <div class="links" style="margin-top:8px">
+          <a class="link" href="tel:+918590795098">📞 +91 8590795098</a>
+          <a class="link" href="mailto:nevingeorge11b@gmail.com">✉ nevin…@gmail</a>
+        </div>
+
+        <div style="margin-top:auto;width:100%">
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+            <a class="link" href="https://github.com/nevingeorge1" target="_blank">GitHub</a>
+            <a class="link" href="https://www.linkedin.com/in/nevin-george1010/" target="_blank">LinkedIn</a>
+            <a class="link" href="#projects">Projects</a>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Key Expertise</h2>
+      <div class="grid-3">
+        <div class="skill" data-percent="92">
+          <div class="meta"><strong>HTML / CSS</strong><span class="percent">92%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="skill" data-percent="85">
+          <div class="meta"><strong>Python</strong><span class="percent">95%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="skill" data-percent="78">
+          <div class="meta"><strong>Backend / Frontend</strong><span class="percent">70%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="projects">
+        <article class="proj" tabindex="0" data-link="https://github.com/nevingeorge1/ai_medical_chatbot">
+          <h3>AI Medical Assistant Chatbot</h3>
+          <p>AI-powered chatbot for symptom analysis and guidance. React, MongoDB, NLP basics. (Team project)</p>
+        </article>
+
+        <article class="proj" tabindex="0" data-link="https://github.com/nevingeorge1/ICT-Intern">
+          <h3>Virtual Library Management</h3>
+          <p>MERN stack virtual library: auth, book catalog, borrow tracking — a polished UI for library workflows.</p>
+        </article>
+
+        <article class="proj" tabindex="0" data-link="https://github.com/nevingeorge1/plant-companion-ai">
+          <h3>Plant Companion AI</h3>
+          <p>Flutter app for plant care recommendations using simple ML heuristics and environmental sensors.</p>
+        </article>
+
+        <article class="proj" tabindex="0">
+          <h3>Auto Migration for Drupal Webform</h3>
+          <p>Automation tool migrating Drupal webform data into normalized MariaDB tables — improved data integrity.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section class="reveal">
+      <h2 class="section-title">Internships</h2>
+      <div class="timeline">
+        <div class="titem">
+          <div class="dot"></div>
+          <div class="tcontent">
+            <strong>TERP — Web Developer (May–Jul 2025)</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">UI mockups, initial website development and content design.</div>
+          </div>
+        </div>
+
+        <div class="titem">
+          <div class="dot"></div>
+          <div class="tcontent">
+            <strong>IIT Palakkad — Drupal Developer (May–Jul 2025)</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Auto migration of Drupal webform data to normalized DB.</div>
+          </div>
+        </div>
+
+        <div class="titem">
+          <div class="dot"></div>
+          <div class="tcontent">
+            <strong>ICT Academy Of Kerala </strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">I completed a one-month internship in Full Stack Development (MERN), gaining hands-on experience building modern, responsive web
+applications</div>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="reveal">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="titem">
+          <div class="dot"></div>
+          <div class="tcontent">
+            <strong>Bharathamatha Higher Secondary School - (2010-2022)</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px"></div>
+          </div>
+        </div>
+
+   
+
+        <div class="titem">
+          <div class="dot"></div>
+          <div class="tcontent">
+            <strong>Mar Baselios College of Engineering and Technology — B.Tech (2022–2026)</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Final-year CSE student (CGPA: 7.11/10)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 style="margin-top:0">Get in touch</h3>
+          <p style="color:var(--muted);margin-top:6px">Prefer email? Click below to open your mail client pre-filled.</p>
+          <div style="margin-top:12px">
+            <a class="btn" href="mailto:nevingeorge.b22cs1239@mbcet.ac.in?subject=Hi%20Nevin&body=Hello%20Nevin%2C%0A%0AI%20saw%20your%20portfolio%20and%20...">✉ Email Nevin</a>
+            <a class="btn" href="tel:+918590795098">📞 Call</a>
+          </div>
+        </div>
+
+        <form class="card" onsubmit="event.preventDefault(); alert('Thanks — use your mail client to message or copy address: nevingeorge.b22cs1239@mbcet.ac.in')">
+          <input placeholder="Your name" required />
+          <input placeholder="Your email" required />
+          <textarea placeholder="Message"></textarea>
+          <div style="display:flex;justify-content:flex-end">
+            <button class="btn" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      © <span id="year"></span> Nevin George — Crafted with curiosity & code.
+    </footer>
+  </div>
+
+<script>
+/* -------------------------
+   Small utilities & init
+   ------------------------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Theme toggle */
+const toggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+const saveKey = 'nv_theme';
+function setTheme(t){
+  document.body.setAttribute('data-theme', t);
+  toggle.setAttribute('aria-pressed', t === 'dark');
+  localStorage.setItem(saveKey, t);
+}
+toggle.addEventListener('click', ()=> {
+  const next = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+});
+(function(){
+  const saved = localStorage.getItem(saveKey);
+  if(saved) setTheme(saved);
+  else {
+    // default based on prefers-color-scheme
+    const prefers = window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches;
+    setTheme(prefers ? 'dark' : 'light');
+  }
+})();
+
+/* Typed headline */
+const typedEl = document.getElementById('typed');
+const sequences = ['AI · Web · UI', 'React · Node · MongoDB', 'Design Lead at BlocHub', 'I build intelligent, beautiful interfaces'];
+let idx=0, ch=0, deleting=false;
+function tick(){
+  const s = sequences[idx];
+  if(!deleting){
+    typedEl.textContent = s.slice(0, ch+1);
+    ch++;
+    if(ch === s.length){ deleting=true; setTimeout(tick, 1000); return; }
+  } else {
+    typedEl.textContent = s.slice(0, ch-1);
+    ch--;
+    if(ch===0){ deleting=false; idx=(idx+1)%sequences.length; setTimeout(tick,300); return;}
+  }
+  setTimeout(tick, deleting ? 40 : 60);
+}
+tick();
+
+/* Reveal on scroll */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.12});
+reveals.forEach(r=>io.observe(r));
+
+/* Animate skill bars when visible */
+const skills = document.querySelectorAll('.skill');
+const skillIO = new IntersectionObserver((entries, obs)=>{
+  entries.forEach(ent=>{
+    if(ent.isIntersecting){
+      const bar = ent.target.querySelector('.bar > i');
+      const pct = ent.target.getAttribute('data-percent') || 70;
+      bar.style.width = pct + '%';
+      ent.target.querySelector('.percent').textContent = pct + '%';
+      obs.unobserve(ent.target);
+    }
+  });
+},{threshold:0.2});
+skills.forEach(s => skillIO.observe(s));
+
+/* Projects clickable */
+document.querySelectorAll('.proj').forEach(p=>{
+  p.addEventListener('click', ()=> {
+    const url = p.dataset.link;
+    if(url) window.open(url, '_blank');
+  });
+  // 3D tilt effect
+  p.addEventListener('mousemove', (ev)=>{
+    const rect = p.getBoundingClientRect();
+    const x = (ev.clientX - rect.left) / rect.width;
+    const y = (ev.clientY - rect.top) / rect.height;
+    const rx = (y - 0.5) * 10;
+    const ry = (x - 0.5) * -10;
+    p.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(0)`;
+  });
+  p.addEventListener('mouseleave', ()=> p.style.transform = '');
+});
+
+/* Fancy particles (canvas) */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W=canvas.width=innerWidth, H=canvas.height=innerHeight;
+window.addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+const particles = [];
+const PCOUNT = Math.max(30, Math.floor((W*H)/90000));
+for(let i=0;i<PCOUNT;i++){
+  particles.push({
+    x: Math.random()*W,
+    y: Math.random()*H,
+    r: Math.random()*1.8 + 0.6,
+    vx: (Math.random()-0.5)*0.4,
+    vy: (Math.random()-0.5)*0.4,
+    hue: Math.random()*360
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(let p of particles){
+    p.x += p.vx; p.y += p.vy;
+    if(p.x < -10) p.x = W+10; if(p.x > W+10) p.x = -10;
+    if(p.y < -10) p.y = H+10; if(p.y > H+10) p.y = -10;
+    ctx.beginPath();
+    const g = ctx.createRadialGradient(p.x,p.y,p.r*0.1,p.x,p.y,p.r*6);
+    g.addColorStop(0, `hsla(${p.hue}, 100%, 60%, 0.9)`);
+    g.addColorStop(0.3, `hsla(${p.hue}, 100%, 60%, 0.25)`);
+    g.addColorStop(1, `rgba(0,0,0,0)`);
+    ctx.fillStyle = g;
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* Custom cursor */
+const cursor = document.getElementById('cursor');
+window.addEventListener('mousemove', (e)=>{
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+['button','a','.proj','.btn'].forEach(sel=>{
+  document.querySelectorAll(sel).forEach(el=>{
+    el.addEventListener('mouseenter', ()=> { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; cursor.style.opacity = 0.95;});
+    el.addEventListener('mouseleave', ()=> { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursor.style.opacity = 0.85;});
+  });
+});
+
+/* Accessibility improvement: reduce motion if user prefers */
+if(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('*').forEach(el=> el.style.transition = 'none');
+}
+
+/* small helper to open links from project keyboard focus */
+document.querySelectorAll('.proj').forEach(p=>{
+  p.addEventListener('keyup', (e)=>{
+    if(e.key === 'Enter') p.click();
+  });
+});
+</script>
+</body>
+</html>
